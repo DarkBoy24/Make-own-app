@@ -1,0 +1,78 @@
+{
+  "aiProvider": {
+    "default": "openai",
+    "temperature": 0.7,
+    "maxTokens": 4000,
+    "timeout": 60000
+  },
+  "agents": {
+    "architect": {
+      "enabled": true,
+      "priority": 1,
+      "dependencies": []
+    },
+    "frontend": {
+      "enabled": true,
+      "priority": 2,
+      "dependencies": ["architect"]
+    },
+    "backend": {
+      "enabled": true,
+      "priority": 2,
+      "dependencies": ["architect"]
+    },
+    "testing": {
+      "enabled": true,
+      "priority": 3,
+      "dependencies": ["frontend", "backend"]
+    },
+    "validation": {
+      "enabled": true,
+      "priority": 4,
+      "dependencies": ["testing"],
+      "maxRetries": 3,
+      "autoFix": true
+    },
+    "documentation": {
+      "enabled": true,
+      "priority": 5,
+      "dependencies": ["validation"]
+    }
+  },
+  "validation": {
+    "runTests": true,
+    "runLinter": true,
+    "runBuild": true,
+    "maxRetries": 3,
+    "timeout": 300000
+  },
+  "output": {
+    "directory": "./generated-apps",
+    "preserveLogs": true,
+    "cleanOnSuccess": false
+  },
+  "techStack": {
+    "frontend": {
+      "default": "nextjs",
+      "options": ["react", "nextjs", "vite-react"]
+    },
+    "backend": {
+      "default": "express",
+      "options": ["express", "fastapi", "serverless"]
+    },
+    "database": {
+      "default": "mongodb",
+      "options": ["mongodb", "postgresql", "sqlite"]
+    },
+    "authentication": {
+      "default": "jwt",
+      "options": ["jwt", "session", "oauth"]
+    }
+  },
+  "logging": {
+    "level": "info",
+    "console": true,
+    "file": true,
+    "directory": "./logs"
+  }
+}
